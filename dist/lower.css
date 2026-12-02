@@ -26,9 +26,10 @@
 .svl-about {background: var(--svl-paper);}
 .svl-about-grid {display: grid; grid-template-columns: 1fr 1fr; gap: clamp(55px, 7.5vw, 130px); align-items: center;}
 .svl-photo {margin: 0; position: relative; align-self: stretch; min-height: 520px; overflow: hidden; background: #253a29; border-radius: 3px;}
-.svl-photo::after {content: ''; position: absolute; inset: 60% 0 0; background: linear-gradient(transparent, rgb(6 25 14 / .50));}
+.svl-photo::after {content: ''; position: absolute; inset: 42% 0 0; background: linear-gradient(transparent, rgb(6 25 14 / .76)); pointer-events: none;}
 .svl-photo img {display: block; position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%;}
 .svl-photo figcaption {position: absolute; z-index: 1; bottom: 18px; left: 20px; color: #fff; font-size: 11px; letter-spacing: .035em;}
+.svl-photo-story {display: none;}
 .svl-about-copy {padding: 12px 0;}
 .svl-pillars, .svl-steps {list-style: none; padding: 0; margin: 0;}
 .svl-pillars {margin-top: 30px;}
@@ -37,7 +38,7 @@
 .svl-line-icon {width: 26px; height: 26px; margin-top: 1px;}
 .svl-pillars p, .svl-steps p {margin: 5px 0 0; font-size: 15px; line-height: 1.55;}
 .svl-pillars p {max-width: 42ch; color: #4e6154;}
-.svl-transparency {background: #e6eadc;}
+.svl-transparency {background: #e6eadc; position: relative;}
 .svl-split {display: grid; grid-template-columns: minmax(0, .84fr) minmax(0, 1fr); gap: clamp(52px, 8vw, 145px);}
 .svl-transparency .svl-intro, .svl-join .svl-intro {max-width: 36ch;}
 .svl-details {align-self: center;}
@@ -53,7 +54,12 @@
 .svl-response {padding: 0 28px 23px 0;}
 .svl-response p {margin: 0; font-size: 16px; line-height: 1.6; color: #43594c;}
 .svl-text-link {display: inline-flex; align-items: center; gap: 8px; margin-top: 17px; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; color: inherit;}
-.svl-join {background: var(--svl-forest); color: var(--svl-paper);}
+.svl-join {background: var(--svl-forest); color: var(--svl-paper); position: relative; isolation: isolate;}
+.svl-join::before {
+  content: ''; position: absolute; width: min(34vw, 550px); height: 100%; bottom: 0; left: 0; z-index: -1;
+  background: center bottom / 120% auto no-repeat url('images/simbolo-sempre-viva.svg');
+  filter: grayscale(1) brightness(3); opacity: .045; pointer-events: none;
+}
 .svl-join .svl-kicker, .svl-join h2 em {color: var(--svl-lime);}
 .svl-join .svl-intro, .svl-steps p {color: #d0dccb;}
 .svl-join .svl-cta {
@@ -84,6 +90,48 @@
 .svl-foot-bottom p {margin: 0; color: #4e6154; font-size: 12px; line-height: 1.65;}
 .svl-foot-bottom a {white-space: nowrap; font-size: 13px; font-weight: 600;}
 .svl-region :is(a,summary):focus-visible, .svl-footer a:focus-visible {outline: 2px solid currentColor; outline-offset: 4px;}
+@media (min-width: 900px) {
+  .svl-about-grid {grid-template-columns: minmax(0, .94fr) minmax(0, 1fr); gap: clamp(66px, 9vw, 150px); align-items: start;}
+  .svl-about-copy {padding: 0;}
+  .svl-pillars {margin-top: 51px;}
+  .svl-pillars li {
+    grid-template-columns: 46px minmax(0, 1fr); column-gap: 22px;
+    min-height: 156px; align-content: center; position: relative; padding: 25px 0;
+  }
+  .svl-pillars li:last-child {padding-bottom: 25px; border-bottom: 1px solid var(--svl-line);}
+  .svl-pillars .svl-line-icon {width: 43px; height: 43px; padding: 9px; border: 1px solid #aab8a1; border-radius: 50%;}
+  .svl-pillars h3 {font: 400 clamp(33px, 3vw, 52px)/.98 'Instrument Serif', Georgia, serif; letter-spacing: -.035em;}
+  .svl-pillars p {max-width: 38ch; margin-top: 11px; line-height: 1.6;}
+  .svl-details summary {padding: 28px 0;}
+  .svl-steps h3 {font: 400 clamp(29px, 2.6vw, 44px)/1.04 'Instrument Serif', Georgia, serif;}
+  .svl-steps p {margin-top: 10px; max-width: 58ch;}
+  .svl-steps li {padding-block: 26px; column-gap: 18px;}
+}
+@media (min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .svl-about-grid {align-items: start;}
+  .svl-photo {
+    position: sticky; top: max(96px, 12vh); align-self: start;
+    min-height: 0; height: clamp(400px, 72vh, 830px); border-radius: 3px;
+  }
+  .svl-photo-story {position: absolute; z-index: 1; left: 7%; right: 7%; bottom: 10%;}
+  .svl-story-active .svl-photo-story {display: block;}
+  .svl-story-active .svl-photo img {
+    transform: translate3d(var(--svl-crop-x, 0%), var(--svl-crop-y, 0%), 0) scale(var(--svl-zoom, 1.04));
+  }
+  .svl-story-name {font: italic 400 clamp(36px, 4.2vw, 78px)/1 'Instrument Serif', Georgia, serif; color: #fcfbee; letter-spacing: -.035em;}
+  .svl-story-track {height: 2px; margin-top: 17px; background: rgb(248 250 235 / .32);}
+  .svl-story-track span {display: block; height: 100%; background: var(--svl-lime); transform-origin: left; transform: scaleX(var(--svl-chapter, .07));}
+  .svl-photo figcaption {bottom: 3%; left: 7%;}
+  .svl-pillars li {min-height: clamp(160px, 25vh, 260px);}
+  .svl-story-active .svl-pillars li::before {
+    content: ''; position: absolute; inset: -1px 0 auto; height: 2px; background: #63804d;
+    transform-origin: left; transform: scaleX(0); transition: transform .56s cubic-bezier(.2,.7,.2,1);
+  }
+  .svl-story-active .svl-pillars li.svl-current::before {transform: scaleX(1);}
+  .svl-story-active .svl-pillars .svl-line-icon {transition: background .35s, border-color .35s;}
+  .svl-story-active .svl-pillars .svl-current .svl-line-icon {background: var(--svl-lime); border-color: var(--svl-lime);}
+  .svl-join-copy {align-self: start; position: sticky; top: max(96px, 12vh);}
+}
 @media(max-width: 830px) {
   .svl-wrap {width: calc(100% - 48px);}
   .svl-about-grid {gap: 34px; grid-template-columns: .85fr 1fr;}
@@ -94,8 +142,13 @@
   .svl-wrap {width: calc(100% - 40px);}
   .svl-region {padding: 62px 0;}
   .svl-about-grid, .svl-split {grid-template-columns: 1fr; gap: 32px;}
-  .svl-about-copy {padding: 0; order: -1;}
-  .svl-photo {min-height: 0; aspect-ratio: 1.35;}
+  .svl-about-grid {display: flex; flex-direction: column; align-items: stretch; gap: 0;}
+  .svl-about-copy {display: contents;}
+  .svl-about-copy .svl-kicker {order: 1;}
+  .svl-about-copy h2 {order: 2;}
+  .svl-about-copy .svl-intro {order: 3;}
+  .svl-photo {order: 4; min-height: 0; margin-top: 28px; aspect-ratio: 1.5;}
+  .svl-pillars {order: 5;}
   .svl-kicker {margin-bottom: 18px;}
   .svl-region h2 {font-size: clamp(56px, 14.5vw, 80px);}
   .svl-region .svl-intro {margin-top: 21px;}
@@ -104,7 +157,16 @@
   .svl-details summary {padding: 19px 0;}
   .svl-response {padding-right: 0;}
   .svl-join-copy {margin-bottom: 10px;}
+  .svl-join::before {display: none;}
   .svl-footer {padding: 40px 0 76px;}
   .svl-foot-row,.svl-foot-bottom {align-items: start; flex-direction: column;}
   .svl-foot-bottom {margin-top: 24px; gap: 15px;}
+}
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .svl-photo img {transform: scale(var(--svl-mobile-zoom, 1.02));}
+}
+@media (prefers-reduced-motion: reduce) {
+  .svl-photo {position: relative;}
+  .svl-join-copy {position: static;}
+  .svl-join .svl-cta, .svl-details .svl-plus {transition: none;}
 }
