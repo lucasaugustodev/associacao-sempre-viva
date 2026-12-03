@@ -1,2 +1,4 @@
 public/
 lower.part
+.design-critic/
+.claude/settings.local.json
